@@ -374,7 +374,7 @@ document.getElementById('projects').innerHTML = PROJECTS.map(p => `
   </article>`).join('');
 
 const OTHERS = [
-  ['RedGestor · mi primer sistema vendido', 'Gestión de equipos de red con login y respaldos. Fue el primer sistema que le vendí a un cliente.', 'PHP · SQLite · Bootstrap'],
+  ['RedGestor · mi primer sistema vendido', 'Gestión de equipos de red con login y respaldos. Fue el primer sistema que le vendí a un cliente, a fines de 2025.', 'PHP · SQLite · Bootstrap'],
   ['Restaurante en PHP', 'MVC armado a mano, sin framework: router, controladores, servicios y repositorios.', 'PHP · MySQL'],
   ['Automotora', 'ABM de vehículos y sucursales con subida de imágenes.', 'PHP · MySQL']
 ];

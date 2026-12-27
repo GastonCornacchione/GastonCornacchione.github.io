@@ -278,7 +278,6 @@ document.getElementById('log').innerHTML = PRS.map(([n, ty, t, d]) =>
 const STACK = [
   ['Desarrollo web', 'PHP 8, JavaScript, HTML y CSS, Bootstrap, Node.js para scripts de build'],
   ['Backend y escritorio', 'Java 21, Spring Boot 3, Maven, Lombok, Java Swing; patrones MVP, Fachada, Observer y State'],
-  ['Low-code', 'GeneXus: web en .NET y app Android desde un mismo modelo'],
   ['Bases de datos', 'MySQL con PDO, SQLite; RDS PostgreSQL y ElastiCache Redis en AWS'],
   ['Cloud · AWS', 'ECS Fargate, ECR, ALB, RDS, ElastiCache, Lambda, SNS, EventBridge, Secrets Manager, CloudWatch, S3, VPC'],
   ['Infraestructura como código', 'Terraform modular, workspaces por ambiente, variables por ambiente, state remoto en S3'],
@@ -334,14 +333,14 @@ document.querySelectorAll('[data-illo]').forEach(el => { el.innerHTML = ILLOS[el
 
 /* ---------- Web projects ---------- */
 const PROJECTS = [
-  { id: 'tecnoshop', illo: 'shop', t: 'TecnoShopUy', k: 'Catálogo online de tecnología',
-    d: 'Catálogo de productos con panel de administración y un sitio público rápido, sin base de datos en producción.',
-    b: ['Scripts para cargar productos e imágenes en lote y actualizar precios con reglas escalonadas según el costo.',
-        '2.358 productos en 93 categorías, con búsqueda, filtros, precio minorista y mayorista y stock.',
-        'Panel en PHP y MySQL; el catálogo público se exporta a JSON y se sirve estático en Vercel, sin base de datos en producción.',
-        'Scripts de auditoría de precios, limpieza de títulos y backups de la base.'],
+  { id: 'tecnoshop', illo: 'shop', t: 'TecnoShopUy', k: 'Proyecto propio · catálogo online',
+    d: 'Catálogo web para mostrar los productos de tecnología que revendía por internet. Empezó como una tienda con panel de administración en PHP y MySQL; cuando pasó a usarse solo como catálogo, lo simplifiqué a un sitio estático que no necesita servidor ni base de datos.',
+    b: ['Panel de administración en PHP 8 y MySQL: productos, categorías, imágenes, stock y precios minorista y mayorista.',
+        'Scripts para cargar productos e imágenes en lote, actualizar precios con reglas escalonadas y auditar el catálogo.',
+        'Exportación del catálogo a JSON: el sitio público lo lee con JavaScript y se publica estático en Vercel, con imágenes optimizadas y caché.',
+        '2.358 productos en 93 categorías, con búsqueda y filtros por categoría.'],
     r: [['2.358', 'productos'], ['93', 'categorías'], ['0', 'servidores en producción']],
-    s: 'PHP 8 · MySQL · JavaScript · Bootstrap · Vercel', link: ['https://tecnoshopuy.vercel.app', 'Ver el sitio ↗'] },
+    s: 'PHP 8 · MySQL · JavaScript · HTML y CSS · Vercel', link: ['https://tecnoshopuy.vercel.app', 'Ver el sitio ↗'] },
   { id: 'apuestas', illo: 'race', t: 'Hipódromo MalaPata', k: 'Apuestas a carreras · Java · proyecto individual',
     d: 'Aplicación web donde los jugadores apuestan a carreras de caballos en tiempo real y los administradores gestionan jornadas y carreras: abrir, cerrar, definir ganador y liquidar, desde un tablero con totales, comisiones y balance.',
     b: ['Spring Boot 4 sobre Java 21, con capas de presentación (MVP), fachada y servicios.',
@@ -350,7 +349,7 @@ const PROJECTS = [
         '114 tests automatizados con JUnit 5, todos en verde.'],
     r: [['114', 'tests en verde'], ['74', 'clases'], ['26', 'commits']],
     shots: [['img/apuestas-jugador.jpg', 'Tablero del jugador: saldo, apuestas realizadas y nueva apuesta'], ['img/apuestas-admin.jpg', 'Panel de administración: totales de la jornada y próximas carreras']],
-    s: 'Java 21 · Spring Boot 4 · Maven · Lombok · Server-Sent Events · JUnit 5', note: 'Código y README en preparación' },
+    s: 'Java 21 · Spring Boot 4 · Maven · Lombok · Server-Sent Events · JUnit 5', link: ['https://github.com/GastonCornacchione/apuestas-carreras-springboot', 'Ver el código ↗'] },
   { id: 'restaurante', illo: 'kitchen', t: 'Pedidos de restaurante desde la mesa', k: 'Aplicación de escritorio en Java · proyecto individual',
     d: 'Cada mesa tiene un dispositivo para pedir; cocina y bar reciben y despachan los pedidos, se controla el stock de insumos y al cerrar la cuenta se aplica un beneficio según el tipo de cliente.',
     b: ['Estados de pedido, servicio y dispositivo modelados con el patrón State.',
@@ -358,15 +357,7 @@ const PROJECTS = [
         'MVC con fachada Singleton y Observer para mantener las pantallas sincronizadas.',
         'Es el proyecto anterior al Hipódromo: entre los dos se ve el salto de escritorio a web y a tests automatizados.'],
     r: [['50', 'clases'], ['~2.500', 'líneas de código'], ['26', 'commits']],
-    s: 'Java · Swing · NetBeans · Ant', note: 'Código y README en preparación' },
-  { id: 'entradas', illo: 'ticket', t: 'Venta de entradas a espectáculos', k: 'Low-code · proyecto en equipo',
-    d: 'Backoffice web y app Android para vender entradas, desarrollados en GeneXus junto a Gian.',
-    b: ['Países, lugares con sectores y capacidad, tipos de espectáculo y espectáculos con precio por sector.',
-        'Clientes, entradas, invitaciones y facturas, con reportes en PDF (ticket, factura y listados).',
-        'Cambio masivo de precios.',
-        'Un mismo modelo genera la web en .NET 8 y la app Android, sobre SQL Server.'],
-    r: [['11', 'tablas'], ['8', 'transacciones'], ['2', 'plataformas']],
-    s: 'GeneXus · .NET 8 · Android · SQL Server', note: 'Proyecto en equipo' }
+    s: 'Java · Swing · NetBeans · Ant', link: ['https://github.com/GastonCornacchione/restaurante-java-swing', 'Ver el código ↗'] }
 ];
 document.getElementById('projects').innerHTML = PROJECTS.map(p => `
   <article class="proj rv" id="${p.id}">
@@ -384,7 +375,7 @@ document.getElementById('projects').innerHTML = PROJECTS.map(p => `
   </article>`).join('');
 
 const OTHERS = [
-  ['RedGestor', 'Gestión de equipos de red con login y respaldos.', 'PHP · SQLite · Bootstrap'],
+  ['RedGestor · mi primer sistema vendido', 'Gestión de equipos de red con login y respaldos. Fue el primer sistema que le vendí a un cliente, a fines de 2025.', 'PHP · SQLite · Bootstrap'],
   ['Restaurante en PHP', 'MVC armado a mano, sin framework: router, controladores, servicios y repositorios.', 'PHP · MySQL'],
   ['Automotora', 'ABM de vehículos y sucursales con subida de imágenes.', 'PHP · MySQL']
 ];

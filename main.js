@@ -278,7 +278,6 @@ document.getElementById('log').innerHTML = PRS.map(([n, ty, t, d]) =>
 const STACK = [
   ['Desarrollo web', 'PHP 8, JavaScript, HTML y CSS, Bootstrap, Node.js para scripts de build'],
   ['Backend y escritorio', 'Java 21, Spring Boot 3, Maven, Lombok, Java Swing; patrones MVP, Fachada, Observer y State'],
-  ['Low-code', 'GeneXus: web en .NET y app Android desde un mismo modelo'],
   ['Bases de datos', 'MySQL con PDO, SQLite; RDS PostgreSQL y ElastiCache Redis en AWS'],
   ['Cloud · AWS', 'ECS Fargate, ECR, ALB, RDS, ElastiCache, Lambda, SNS, EventBridge, Secrets Manager, CloudWatch, S3, VPC'],
   ['Infraestructura como código', 'Terraform modular, workspaces por ambiente, variables por ambiente, state remoto en S3'],
@@ -334,14 +333,13 @@ document.querySelectorAll('[data-illo]').forEach(el => { el.innerHTML = ILLOS[el
 
 /* ---------- Web projects ---------- */
 const PROJECTS = [
-  { id: 'tecnoshop', illo: 'shop', t: 'TecnoShopUy', k: 'Catálogo online de tecnología',
-    d: 'Catálogo de productos con panel de administración y un sitio público rápido, sin base de datos en producción.',
-    b: ['Scripts para cargar productos e imágenes en lote y actualizar precios con reglas escalonadas según el costo.',
-        '2.358 productos en 93 categorías, con búsqueda, filtros, precio minorista y mayorista y stock.',
-        'Panel en PHP y MySQL; el catálogo público se exporta a JSON y se sirve estático en Vercel, sin base de datos en producción.',
-        'Scripts de auditoría de precios, limpieza de títulos y backups de la base.'],
-    r: [['2.358', 'productos'], ['93', 'categorías'], ['0', 'servidores en producción']],
-    s: 'PHP 8 · MySQL · JavaScript · Bootstrap · Vercel', link: ['https://tecnoshopuy.vercel.app', 'Ver el sitio ↗'] },
+  { id: 'tecnoshop', illo: 'shop', t: 'TecnoShopUy', k: 'Proyecto propio · catálogo online',
+    d: 'Catálogo web que armé para mostrar los productos de tecnología que revendía por internet. Es un sitio estático: carga rápido, no necesita servidor ni base de datos y se publica en Vercel.',
+    b: ['El catálogo completo vive en un archivo JSON que el sitio lee con JavaScript.',
+        '2.358 productos en 93 categorías, con búsqueda y filtros por categoría.',
+        'Imágenes optimizadas y caché configurada en Vercel para que la navegación sea instantánea.'],
+    r: [['2.358', 'productos'], ['93', 'categorías'], ['0', 'servidores']],
+    s: 'HTML · CSS · JavaScript · Vercel', link: ['https://tecnoshopuy.vercel.app', 'Ver el sitio ↗'] },
   { id: 'apuestas', illo: 'race', t: 'Hipódromo MalaPata', k: 'Apuestas a carreras · Java · proyecto individual',
     d: 'Aplicación web donde los jugadores apuestan a carreras de caballos en tiempo real y los administradores gestionan jornadas y carreras: abrir, cerrar, definir ganador y liquidar, desde un tablero con totales, comisiones y balance.',
     b: ['Spring Boot 4 sobre Java 21, con capas de presentación (MVP), fachada y servicios.',
@@ -358,15 +356,7 @@ const PROJECTS = [
         'MVC con fachada Singleton y Observer para mantener las pantallas sincronizadas.',
         'Es el proyecto anterior al Hipódromo: entre los dos se ve el salto de escritorio a web y a tests automatizados.'],
     r: [['50', 'clases'], ['~2.500', 'líneas de código'], ['26', 'commits']],
-    s: 'Java · Swing · NetBeans · Ant', link: ['https://github.com/GastonCornacchione/restaurante-java-swing', 'Ver el código ↗'] },
-  { id: 'entradas', illo: 'ticket', t: 'Venta de entradas a espectáculos', k: 'Low-code · proyecto en equipo',
-    d: 'Backoffice web y app Android para vender entradas, desarrollados en GeneXus junto a Gian.',
-    b: ['Países, lugares con sectores y capacidad, tipos de espectáculo y espectáculos con precio por sector.',
-        'Clientes, entradas, invitaciones y facturas, con reportes en PDF (ticket, factura y listados).',
-        'Cambio masivo de precios.',
-        'Un mismo modelo genera la web en .NET 8 y la app Android, sobre SQL Server.'],
-    r: [['11', 'tablas'], ['8', 'transacciones'], ['2', 'plataformas']],
-    s: 'GeneXus · .NET 8 · Android · SQL Server', link: ['https://github.com/GastonCornacchione/entradas-genexus', 'Ver la documentación ↗'] }
+    s: 'Java · Swing · NetBeans · Ant', link: ['https://github.com/GastonCornacchione/restaurante-java-swing', 'Ver el código ↗'] }
 ];
 document.getElementById('projects').innerHTML = PROJECTS.map(p => `
   <article class="proj rv" id="${p.id}">
@@ -384,7 +374,7 @@ document.getElementById('projects').innerHTML = PROJECTS.map(p => `
   </article>`).join('');
 
 const OTHERS = [
-  ['RedGestor', 'Gestión de equipos de red con login y respaldos.', 'PHP · SQLite · Bootstrap'],
+  ['RedGestor · mi primer sistema vendido', 'Gestión de equipos de red con login y respaldos. Fue el primer sistema que le vendí a un cliente.', 'PHP · SQLite · Bootstrap'],
   ['Restaurante en PHP', 'MVC armado a mano, sin framework: router, controladores, servicios y repositorios.', 'PHP · MySQL'],
   ['Automotora', 'ABM de vehículos y sucursales con subida de imágenes.', 'PHP · MySQL']
 ];

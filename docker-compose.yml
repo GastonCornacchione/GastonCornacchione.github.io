@@ -1,0 +1,11 @@
+services:
+  portfolio:
+    image: nginxinc/nginx-unprivileged:1.27-alpine
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./index.html:/usr/share/nginx/html/index.html:ro
+      - ./style.css:/usr/share/nginx/html/style.css:ro
+      - ./main.js:/usr/share/nginx/html/main.js:ro
+      - ./theme.js:/usr/share/nginx/html/theme.js:ro
+      - ./img:/usr/share/nginx/html/img:ro

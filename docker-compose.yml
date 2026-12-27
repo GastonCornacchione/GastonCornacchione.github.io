@@ -1,6 +1,6 @@
 services:
   portfolio:
-    image: nginxinc/nginx-unprivileged:1.27-alpine
+    image: nginxinc/nginx-unprivileged:1.30-alpine3.24
     ports:
       - "8080:8080"
     volumes:

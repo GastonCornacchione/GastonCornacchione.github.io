@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gastón Cornacchione · Portfolio</title>
+<meta name="claude:search" content="Portfolio personal de un desarrollador web y DevOps. Muestra proyectos ilustrados (catálogo de e-commerce, sistema de apuestas en Java, gestión de restaurante, venta de entradas), una corrida de pipeline CI/CD animada, una arquitectura AWS interactiva con flujos de compra, deploy y alarma, el aporte en un proyecto de microservicios y el stack técnico. Estilo editorial oscuro con tipografía serif y acentos rojos, parecido a una landing personal o un CV web.">
+<meta name="description" content="Gastón Cornacchione. Desarrollo web y DevOps: PHP, JavaScript, AWS, Terraform, GitHub Actions y contenedores.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js');try{document.documentElement.setAttribute('data-theme',localStorage.getItem('theme')||'dark')}catch(e){}</script>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a href="#top" class="logo">Gastón Cornacchione</a>
+    <nav class="scroll links">
+      <a href="#devops">DevOps</a>
+      <a href="#web">Proyectos</a>
+      <a href="#stack">Stack</a>
+    </nav>
+    <a class="btn primary navcta" href="#contacto">Contactame</a>
+    <button id="theme-toggle" class="theme" aria-label="Cambiar entre tema claro y oscuro">☀</button>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap hero-in">
+    <div class="intro">
+      <p class="kicker"><span class="tab"></span>Desarrollador web · DevOps y Cloud · Montevideo</p>
+      <h1>Gastón Cornacchione</h1>
+      <p class="lede">Construyo aplicaciones web y me encargo de que lleguen a producción de forma segura y repetible. Automatizo el camino del commit al deploy en AWS con Terraform, GitHub Actions y controles de seguridad que frenan los errores antes de que lleguen al usuario.</p>
+      <div class="cta">
+        <a class="btn primary" href="#contacto">Contactame</a>
+        <a class="btn" href="#trabajo">Ver mi trabajo</a>
+        <a class="btn" href="https://www.linkedin.com/in/gast%C3%B3n-cornacchione-8a52a7260/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </div>
+      <ul class="facts">
+        <li><b>3 ambientes en AWS</b>Dev, Test y Prod definidos con Terraform</li>
+        <li><b>0 vulnerabilidades</b>altas o críticas en las 6 imágenes publicadas</li>
+        <li><b>2.358 productos</b>en un catálogo web en producción</li>
+      </ul>
+    </div>
+
+    <div class="bento" id="trabajo-preview" aria-label="Vista rápida de proyectos">
+      <a class="tile wide" href="#devops"><span class="illo" data-illo="pipe"></span><span class="tl"><b>Retail DevOps on AWS</b>CI/CD, Terraform y ECS Fargate</span></a>
+      <a class="tile" href="#tecnoshop"><span class="illo" data-illo="shop"></span><span class="tl"><b>TecnoShopUy</b>Catálogo online con panel de administración</span></a>
+      <a class="tile" href="#apuestas"><span class="illo" data-illo="race"></span><span class="tl"><b>Hipódromo MalaPata</b>Java 21, Spring Boot y 114 tests</span></a>
+    </div>
+  </div>
+</section>
+
+<div id="trabajo"></div>
+
+<section id="devops" class="band">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">DevOps y Cloud</p>
+      <h2>Retail DevOps on AWS</h2>
+      <p class="sub">Una tienda en línea de seis microservicios que corría solo con <code>docker compose</code> en una laptop. Con el equipo la llevamos a AWS con infraestructura como código, CI con quality gates en cada Pull Request y CD de Dev a Test a Producción con aprobación manual.</p>
+      <p class="role"><b>Mi rol:</b> autor de 12 de los Pull Requests del proyecto, incluyendo el pipeline de CD completo, la base de datos y los secretos en AWS, la observabilidad y las notificaciones.</p>
+    </div>
+
+    <div class="figs rv">
+      <div><b>6</b><span>microservicios en 4 lenguajes</span></div>
+      <div><b>3</b><span>ambientes completos e independientes</span></div>
+      <div><b>11</b><span>módulos de Terraform</span></div>
+      <div><b>11</b><span>alarmas de CloudWatch por ambiente</span></div>
+      <div><b class="acc">0</b><span>vulnerabilidades altas o críticas en las 6 imágenes</span></div>
+    </div>
+
+    <div class="pipe-row rv">
+      <div>
+        <h3>Cómo llega un cambio a producción</h3>
+        <p class="txt">Cada Pull Request construye los seis servicios y pasa por cinco controles en paralelo: secretos expuestos, análisis estático, vulnerabilidades en dependencias e imágenes, calidad de código y una prueba de integración que recorre una compra completa. Si alguno falla, el cambio no entra.</p>
+        <p class="txt">Al hacer merge, la imagen se publica una sola vez en ECR y se promueve de Dev a Test. Producción espera una aprobación manual y recibe exactamente lo que se probó.</p>
+      </div>
+      <figure class="pipe" id="pipe" aria-label="Simulación de una corrida del pipeline CI/CD de retail-devops-aws">
+        <div class="pipe-head">
+          <span class="dot-live" aria-hidden="true"></span>
+          <div class="pipe-title">
+            <span class="repo">retail-devops-aws</span>
+            <span class="commit"><code id="p-sha">a1b2c3d</code> <span id="p-msg">ci: promoción dev → test → prod</span></span>
+          </div>
+          <span class="clock" id="p-clock">0:00</span>
+        </div>
+        <div class="pipe-body" id="p-rows"></div>
+        <figcaption class="pipe-foot"><span id="p-status">En cola</span><span class="note">Simulación de una corrida; los tiempos son ilustrativos</span></figcaption>
+      </figure>
+    </div>
+
+    <div class="arch rv">
+      <div class="arch-bar">
+        <div class="seg" role="group" aria-label="Elegí un flujo para ver en el diagrama">
+          <button data-flow="req" aria-pressed="true">Una compra</button>
+          <button data-flow="dep" aria-pressed="false">Un deploy</button>
+          <button data-flow="alr" aria-pressed="false">Una alarma</button>
+        </div>
+        <p class="arch-cap" id="a-cap" aria-live="polite"></p>
+      </div>
+      <div class="scroll arch-sc">
+        <svg id="arch" viewBox="0 0 1000 560" role="img" aria-label="Arquitectura en AWS: balanceador público, servicios en ECS Fargate, balanceador interno, RDS PostgreSQL y Redis, con ECR, Secrets Manager y notificaciones por Lambda"></svg>
+      </div>
+      <p class="swipe">Deslizá el diagrama hacia los costados para verlo completo.</p>
+    </div>
+
+    <div class="cols rv">
+      <div>
+        <h3>Decisiones de diseño</h3>
+        <table class="dec stack">
+          <thead><tr><th>Decisión</th><th>Por qué</th></tr></thead>
+          <tbody>
+            <tr><td>ECS Fargate en vez de EKS</td><td>Seis servicios no justifican operar Kubernetes; Fargate no deja servidores que mantener.</td></tr>
+            <tr><td>Sin NAT Gateway</td><td>Cobra por hora aunque no se use. Las tareas solo aceptan tráfico de los balanceadores y la base y Redis quedan en subredes privadas.</td></tr>
+            <tr><td>ALB interno entre servicios</td><td>Service Connect no estaba disponible en la cuenta; el ALB interno resuelve el ruteo con el mismo resultado.</td></tr>
+            <tr><td>Misma imagen en los 3 ambientes</td><td>Se construye y escanea una vez, se publica en ECR con tag inmutable y se promueve. Lo que se probó en Test es lo que llega a Prod.</td></tr>
+            <tr><td>CloudWatch y Lambda por mail</td><td>ECS ya publica métricas ahí; la Lambda traduce alarmas y hallazgos de ECR a mails legibles sin guardar webhooks.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <h3>Lo que aprendimos en producción</h3>
+        <ul class="lessons">
+          <li>Los tags inmutables de ECR protegen, pero el CD tiene que detectar si una versión ya está publicada antes de reintentar.</li>
+          <li>Las vulnerabilidades aparecen sin tocar el código: una CVE nueva en una dependencia puso <code>main</code> en rojo de un día para el otro, por eso el escaneo corre siempre.</li>
+          <li>Los gates tienen que poder fallar: rompimos pruebas y metimos vulnerabilidades a propósito para comprobar que el PR se bloquea.</li>
+          <li>RDS no corre scripts de inicio como un Postgres local: la base se inicializa con una tarea de ECS.</li>
+        </ul>
+        <p class="team">Proyecto de equipo con <b>Nicolás Aharonian</b> y <b>Bruno Riccardi</b>.</p>
+        <a class="btn primary" href="https://github.com/GastonCornacchione/retail-devops-aws" target="_blank" rel="noopener">Ver el repositorio ↗</a>
+      </div>
+    </div>
+
+    <div class="aporte">
+      <div class="sec-head rv">
+        <h3 class="h3big">Mi aporte: doce Pull Requests, del Dockerfile a la alarma</h3>
+        <p class="sub">Cada cambio entró por Pull Request con revisión de otro integrante y pasando los mismos gates que el resto del código.</p>
+      </div>
+      <ol class="log" id="log"></ol>
+    </div>
+
+    <div class="mini rv">
+      <h3>También en DevOps</h3>
+      <ul>
+        <li><a href="https://github.com/GastonCornacchione365/lab-github-actions-t02" target="_blank" rel="noopener">Pipeline de imágenes a Docker Hub ↗</a><span>GitHub Actions construye y publica la imagen en cada push a main.</span></li>
+        <li id="sitio"><a href="https://github.com/GastonCornacchione/GastonCornacchione.github.io" target="_blank" rel="noopener">Este sitio ↗</a><span>Tests con Vitest, imagen nginx sin root escaneada con Trivy y deploy automático a GitHub Pages.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="web">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">Desarrollo de software</p>
+      <h2>Proyectos</h2>
+      <p class="sub">De un catálogo web en producción a sistemas en Java con diseño orientado a objetos y pruebas automatizadas.</p>
+    </div>
+    <div class="projects" id="projects"></div>
+  </div>
+</section>
+
+<section id="stack" class="band">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">Stack</p>
+      <h2>Con qué trabajo</h2>
+    </div>
+    <div class="stack-grid" id="stack-grid"></div>
+  </div>
+</section>
+
+<section id="formacion">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <h2>Formación</h2>
+    </div>
+    <div class="edu rv">
+      <div><span>2026</span><p><b>Certificado en DevOps</b>ORT Uruguay · Escuela de Tecnología</p></div>
+      <div><span>En curso</span><p><b>Analista en Tecnologías de la Información</b>ORT Uruguay · título intermedio de Programador Web</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contacto" class="contact">
+  <div class="wrap">
+    <h2 class="rv">Hablemos</h2>
+    <p class="sub rv">Estoy buscando sumarme a un equipo de desarrollo, plataforma o DevOps. Aporto las dos mitades: escribo la aplicación y armo el pipeline y la infraestructura que la sostienen. Si tenés una búsqueda abierta o un proyecto, escribime.</p>
+    <div class="clinks rv">
+      <a href="mailto:gastoncornacchione21@gmail.com">gastoncornacchione21@gmail.com</a>
+      <a href="https://github.com/GastonCornacchione" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="https://www.linkedin.com/in/gast%C3%B3n-cornacchione-8a52a7260/" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="wrap foot">
+  <span>Gastón Cornacchione · 2026</span>
+  <span>Sitio estático, sin frameworks, desplegado con GitHub Actions</span>
+</footer>
+
+<script type="module">
+  import { initTheme } from './theme.js';
+  initTheme();
+</script>
+<script src="main.js"></script>
+</body>
+</html>

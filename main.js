@@ -350,7 +350,7 @@ const PROJECTS = [
         '114 tests automatizados con JUnit 5, todos en verde.'],
     r: [['114', 'tests en verde'], ['74', 'clases'], ['26', 'commits']],
     shots: [['img/apuestas-jugador.jpg', 'Tablero del jugador: saldo, apuestas realizadas y nueva apuesta'], ['img/apuestas-admin.jpg', 'Panel de administración: totales de la jornada y próximas carreras']],
-    s: 'Java 21 · Spring Boot 4 · Maven · Lombok · Server-Sent Events · JUnit 5', note: 'Código y README en preparación' },
+    s: 'Java 21 · Spring Boot 4 · Maven · Lombok · Server-Sent Events · JUnit 5', link: ['https://github.com/GastonCornacchione/apuestas-carreras-springboot', 'Ver el código ↗'] },
   { id: 'restaurante', illo: 'kitchen', t: 'Pedidos de restaurante desde la mesa', k: 'Aplicación de escritorio en Java · proyecto individual',
     d: 'Cada mesa tiene un dispositivo para pedir; cocina y bar reciben y despachan los pedidos, se controla el stock de insumos y al cerrar la cuenta se aplica un beneficio según el tipo de cliente.',
     b: ['Estados de pedido, servicio y dispositivo modelados con el patrón State.',
@@ -358,7 +358,7 @@ const PROJECTS = [
         'MVC con fachada Singleton y Observer para mantener las pantallas sincronizadas.',
         'Es el proyecto anterior al Hipódromo: entre los dos se ve el salto de escritorio a web y a tests automatizados.'],
     r: [['50', 'clases'], ['~2.500', 'líneas de código'], ['26', 'commits']],
-    s: 'Java · Swing · NetBeans · Ant', note: 'Código y README en preparación' },
+    s: 'Java · Swing · NetBeans · Ant', link: ['https://github.com/GastonCornacchione/restaurante-java-swing', 'Ver el código ↗'] },
   { id: 'entradas', illo: 'ticket', t: 'Venta de entradas a espectáculos', k: 'Low-code · proyecto en equipo',
     d: 'Backoffice web y app Android para vender entradas, desarrollados en GeneXus junto a Gian.',
     b: ['Países, lugares con sectores y capacidad, tipos de espectáculo y espectáculos con precio por sector.',
@@ -366,7 +366,7 @@ const PROJECTS = [
         'Cambio masivo de precios.',
         'Un mismo modelo genera la web en .NET 8 y la app Android, sobre SQL Server.'],
     r: [['11', 'tablas'], ['8', 'transacciones'], ['2', 'plataformas']],
-    s: 'GeneXus · .NET 8 · Android · SQL Server', note: 'Proyecto en equipo' }
+    s: 'GeneXus · .NET 8 · Android · SQL Server', link: ['https://github.com/GastonCornacchione/entradas-genexus', 'Ver la documentación ↗'] }
 ];
 document.getElementById('projects').innerHTML = PROJECTS.map(p => `
   <article class="proj rv" id="${p.id}">
